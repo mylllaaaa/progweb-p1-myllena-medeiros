@@ -2,8 +2,8 @@
 // Não faz fetch e não valida regra: desenha o estado e avisa dos eventos.
 const el = {
   form: document.querySelector('#form-livro'),
-  salvar: document.querySelector('#livro-salvar'),
-  cancelar: document.querySelector('#livro-cancelar'),
+  salvar: document.querySelector('#liv-salvar'),
+  cancelar: document.querySelector('#liv-cancelar'),
   carregando: document.querySelector('#livros-carregando'),
   erro: document.querySelector('#livros-erro'),
   erroMsg: document.querySelector('#livros-erro-msg'),
@@ -74,7 +74,7 @@ export const livroView = {
 
   aoEnviar(fn) {
     el.form.addEventListener('submit', (evento) => {
-      evento.preventDefault(); // sem isto, o navegador recarrega a página
+      evento.preventDefault();
       fn(Object.fromEntries(new FormData(el.form)));
     });
   },
@@ -92,7 +92,7 @@ export const livroView = {
     el.linhas.addEventListener('click', (evento) => {
       const alvo = evento.target.closest('button[data-acao]');
       if (!alvo) return;
-      const id = Number(alvo.dataset.id); // tudo que vem do DOM é string
+      const id = Number(alvo.dataset.id);
       if (alvo.dataset.acao === 'editar') editar(id);
       if (alvo.dataset.acao === 'remover') remover(id);
     });

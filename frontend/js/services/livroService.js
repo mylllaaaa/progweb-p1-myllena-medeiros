@@ -1,8 +1,12 @@
 import { api } from '../api.js';
 
-// Limpa e valida ANTES de gastar uma requisição. O backend valida de novo.
+// Regras do lado do front: limpar e validar ANTES de gastar uma requisição.
+// O backend valida de novo: nunca confie só no front.
 function preparar({ titulo, autor }) {
-  const dados = { titulo: (titulo ?? '').trim(), autor: (autor ?? '').trim() };
+  const dados = {
+    titulo: (titulo ?? '').trim(),
+    autor: (autor ?? '').trim(),
+  };
   if (!dados.titulo) throw new Error('Informe o título.');
   if (!dados.autor) throw new Error('Informe o autor.');
   return dados;

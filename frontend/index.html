@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Livros e Playlists · Painel</title>
+  <title>Livros e Playlists</title>
   <!-- Bootstrap 5.3.8 via CDN, com SRI: o navegador confere o hash do arquivo -->
   <link rel="stylesheet"
     href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
@@ -14,7 +14,7 @@
 <body class="bg-body-tertiary">
   <header class="bg-primary text-white py-3 mb-4">
     <div class="container">
-      <h1 class="h3 mb-0">Livros e Playlists · Painel</h1>
+      <h1 class="h3 mb-0">Livros e Playlists</h1>
       <p class="mb-0 small">SPA em Vanilla JS consumindo a API do Projeto 1</p>
     </div>
   </header>
@@ -32,16 +32,16 @@
           </div>
           <form id="form-livro" class="card-body" novalidate>
             <div class="mb-3">
-              <label for="livro-titulo" class="form-label">Título</label>
-              <input id="livro-titulo" name="titulo" type="text" class="form-control" required>
+              <label for="liv-titulo" class="form-label">Título</label>
+              <input id="liv-titulo" name="titulo" type="text" class="form-control" required>
             </div>
             <div class="mb-3">
-              <label for="livro-autor" class="form-label">Autor</label>
-              <input id="livro-autor" name="autor" type="text" class="form-control" required>
+              <label for="liv-autor" class="form-label">Autor</label>
+              <input id="liv-autor" name="autor" type="text" class="form-control" required>
             </div>
             <div class="d-flex gap-2">
-              <button id="livro-salvar" type="submit" class="btn btn-primary">Cadastrar livro</button>
-              <button id="livro-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
+              <button id="liv-salvar" type="submit" class="btn btn-primary">Cadastrar livro</button>
+              <button id="liv-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
             </div>
           </form>
         </div>
@@ -92,20 +92,19 @@
           </div>
           <form id="form-playlist" class="card-body" novalidate>
             <div class="mb-3">
-              <label for="playlist-livro" class="form-label">Livro</label>
+              <label for="pl-livro" class="form-label">Livro</label>
               <!-- As opções vêm da lista de livros, via JS -->
-              <select id="playlist-livro" name="livroId" class="form-select" required>
+              <select id="pl-livro" name="livroId" class="form-select" required>
                 <option value="">Selecione…</option>
               </select>
             </div>
             <div class="mb-3">
-              <label for="playlist-usuario" class="form-label">ID do usuário</label>
-              <input id="playlist-usuario" name="usuarioId" type="number" min="1" step="1"
-                class="form-control" required>
+              <label for="pl-usuario" class="form-label">Usuário (ID)</label>
+              <input id="pl-usuario" name="usuarioId" type="number" min="1" step="1" class="form-control" required>
             </div>
             <div class="d-flex gap-2">
-              <button id="playlist-salvar" type="submit" class="btn btn-primary">Criar playlist</button>
-              <button id="playlist-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
+              <button id="pl-salvar" type="submit" class="btn btn-primary">Criar playlist</button>
+              <button id="pl-cancelar" type="button" class="btn btn-outline-secondary d-none">Cancelar</button>
             </div>
           </form>
         </div>
