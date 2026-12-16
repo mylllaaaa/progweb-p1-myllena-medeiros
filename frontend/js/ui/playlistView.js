@@ -1,9 +1,9 @@
 // Camada de UI das playlists. Mesmo molde da livroView, com um <select> a mais.
 const el = {
   form: document.querySelector('#form-playlist'),
-  livro: document.querySelector('#pl-livro'),
-  salvar: document.querySelector('#pl-salvar'),
-  cancelar: document.querySelector('#pl-cancelar'),
+  livro: document.querySelector('#playlist-livro'),
+  salvar: document.querySelector('#playlist-salvar'),
+  cancelar: document.querySelector('#playlist-cancelar'),
   carregando: document.querySelector('#playlists-carregando'),
   erro: document.querySelector('#playlists-erro'),
   erroMsg: document.querySelector('#playlists-erro-msg'),
@@ -15,7 +15,7 @@ const el = {
 
 const dataHora = new Intl.DateTimeFormat('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
-// id → rótulo, para mostrar o livro da playlist sem outra requisição
+// id → título, para mostrar o livro da playlist sem outra requisição
 let tituloDoLivro = new Map();
 
 function celula(texto, classe = '') {
@@ -61,10 +61,10 @@ function linha(playlist, editandoId) {
 export const playlistView = {
   // Preenche o <select> com os livros que existem agora
   preencherLivros(livros) {
-    tituloDoLivro = new Map(livros.map((l) => [l.id, `${l.titulo} (${l.autor})`]));
+    tituloDoLivro = new Map(livros.map((l) => [l.id, l.titulo]));
     const escolhido = el.livro.value;
 
-    const opcoes = livros.map((l) => new Option(tituloDoLivro.get(l.id), l.id));
+    const opcoes = livros.map((l) => new Option(`${l.titulo} (#${l.id})`, l.id));
     el.livro.replaceChildren(new Option('Selecione…', ''), ...opcoes);
 
     // mantém a escolha, se o livro ainda existir

@@ -1,13 +1,15 @@
 import { api } from '../api.js';
 
+const ehInteiroPositivo = (valor) => Number.isInteger(valor) && valor >= 1;
+
 function preparar({ livroId, usuarioId }) {
   if (!livroId) throw new Error('Selecione o livro.');
-  const usuario = Number(usuarioId);
-  if (usuarioId === '' || usuarioId == null || !Number.isInteger(usuario) || usuario < 1) {
+  // Formulário só entrega string: convertemos antes de enviar
+  const dados = { livroId: Number(livroId), usuarioId: Number(usuarioId) };
+  if (!ehInteiroPositivo(dados.usuarioId)) {
     throw new Error('Informe o ID do usuário (inteiro positivo).');
   }
-  // Formulário só entrega string: convertemos antes de enviar
-  return { livroId: Number(livroId), usuarioId: usuario };
+  return dados;
 }
 
 export const playlistService = {

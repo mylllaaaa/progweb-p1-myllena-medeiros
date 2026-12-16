@@ -67,7 +67,7 @@ async function removerLivro(id) {
     if (livros.get().editandoId === id) cancelarEdicaoLivro();
     await carregarLivros();
   } catch (e) {
-    aviso.erro(e.message); // ex.: 409 "Remova as playlists deste livro..."
+    aviso.erro(e.message); // ex.: 409 quando ainda há playlists do livro
   }
 }
 
