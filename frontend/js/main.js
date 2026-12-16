@@ -66,6 +66,8 @@ async function removerLivro(id) {
     aviso.sucesso('Livro removido.');
     if (livros.get().editandoId === id) cancelarEdicaoLivro();
     await carregarLivros();
+    // a linha (e o botão com o foco) saiu da página: leva o foco para o título da seção
+    document.querySelector('#titulo-livros').focus();
   } catch (e) {
     aviso.erro(e.message); // ex.: 409 quando ainda há playlists do livro
   }
@@ -143,6 +145,7 @@ async function removerPlaylist(id) {
     aviso.sucesso('Playlist removida.');
     if (playlists.get().editandoId === id) cancelarEdicaoPlaylist();
     await carregarPlaylists();
+    document.querySelector('#titulo-playlists').focus();
   } catch (e) {
     aviso.erro(e.message);
   }
